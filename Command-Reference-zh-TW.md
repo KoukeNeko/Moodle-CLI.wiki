@@ -13,7 +13,7 @@
 | `--read-only` | 隱藏並拒絕所有可能變更 Moodle 的命令。 |
 | `--backend auto|ws-only` | 允許自動 fallback，或將本次執行限制為 Web Services。 |
 
-## 命令 (107)
+## 命令 (108)
 
 ### `moodle api`
 
@@ -305,7 +305,9 @@
 | `--passport` | the passport used to start the login, so the callback can be verified |
 | `--password-stdin` | read the password from stdin |
 | `--qr` | the decoded content of a login QR code (qr method) |
+| `--qr-stdin` | read the QR content from stdin |
 | `--session-cookie` | a session your browser already holds, as MoodleSession=… (browser-session method) |
+| `--session-cookie-stdin` | read the browser session from stdin |
 | `--site` | 指定 Moodle 站台 |
 | `--token` | an existing web service token |
 | `--token-stdin` | read the token from stdin |
@@ -1300,6 +1302,18 @@ quiz：顯示詳細資料。
 
 - 用法: `moodle schema [kind | command...] [flags]`
 - 資料效果: **唯讀**
+
+### `moodle setup`
+
+Add a Moodle site and sign in, choosing from the methods it offers。
+
+- 用法: `moodle setup <url> [flags]`
+- JSON 輸出 kind: `auth.login`
+- 資料效果: **寫入**
+
+| Flag | 說明 |
+| --- | --- |
+| `--name` | name for this site (default: from its address) |
 
 ### `moodle shell-completion`
 
