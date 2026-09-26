@@ -13,7 +13,7 @@
 | `--read-only` | 隱藏並拒絕所有可能變更 Moodle 的命令。 |
 | `--backend auto|ws-only` | 允許自動 fallback，或將本次執行限制為 Web Services。 |
 
-## 命令 (103)
+## 命令 (107)
 
 ### `moodle api`
 
@@ -110,6 +110,7 @@
 | --- | --- |
 | `--account` | 指定代為操作的帳號 |
 | `--course` | 限制或指定課程 |
+| `--current` | only courses running now: started, and not yet past their end date |
 | `--site` | 指定 Moodle 站台 |
 
 ### `moodle assignment lock`
@@ -575,6 +576,7 @@
 | Flag | 說明 |
 | --- | --- |
 | `--account` | 指定代為操作的帳號 |
+| `--current` | only courses running now: started, and not yet past their end date |
 | `--cursor` | continue a previous listing |
 | `--limit` | maximum number of courses to return |
 | `--site` | 指定 Moodle 站台 |
@@ -1248,6 +1250,42 @@
 | `--params-json` | 以 JSON object 提供巢狀參數 |
 | `--site` | 指定 Moodle 站台 |
 
+### `moodle quiz`
+
+See your quizzes and how your attempts went。
+
+- 用法: `moodle quiz [command]`
+- 類型：命令群組，請選擇子命令
+- 資料效果: **唯讀**
+
+### `moodle quiz list`
+
+quiz：列出項目。
+
+- 用法: `moodle quiz list [flags]`
+- JSON 輸出 kind: `quiz.list`
+- 資料效果: **唯讀**
+
+| Flag | 說明 |
+| --- | --- |
+| `--account` | 指定代為操作的帳號 |
+| `--course` | 限制或指定課程 |
+| `--current` | only courses running now: started, and not yet past their end date |
+| `--site` | 指定 Moodle 站台 |
+
+### `moodle quiz show`
+
+quiz：顯示詳細資料。
+
+- 用法: `moodle quiz show <quiz-id|url> [flags]`
+- JSON 輸出 kind: `quiz.show`
+- 資料效果: **唯讀**
+
+| Flag | 說明 |
+| --- | --- |
+| `--account` | 指定代為操作的帳號 |
+| `--site` | 指定 Moodle 站台 |
+
 ### `moodle resolve`
 
 解析 Moodle URL 所指向的資源種類與識別碼。
@@ -1260,7 +1298,14 @@
 
 列出或輸出指定 JSON response kind 的 schema。
 
-- 用法: `moodle schema [kind] [flags]`
+- 用法: `moodle schema [kind | command...] [flags]`
+- 資料效果: **唯讀**
+
+### `moodle shell-completion`
+
+Print a tab-completion script for your shell。
+
+- 用法: `moodle shell-completion <bash|fish|powershell|zsh> [flags]`
 - 資料效果: **唯讀**
 
 ### `moodle site`
